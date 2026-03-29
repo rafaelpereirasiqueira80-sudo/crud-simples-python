@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESTOQUE - MERCEARIA</title>
+</head>
+<body>
+    <h1>Lista de Produtos</h1>
+    <a href="/cadastrar">Cadastrar novo produto</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Quantidade</th>
+            <th>Preço</th>
+            <th>Data</th>
+            <th>Ações</th>
+        </tr>
+        {% for produto in produtos %}
+        <tr>
+            <td>{{ produto[0] }}</td>
+            <td>{{ produto[1] }}</td>
+            <td>{{ produto[2] }}</td>
+            <td>R$ {{ produto[3] }}</td>
+            <td>{{ produto[4] }}</td>
+            <td><a href="/deletar/{{ produto[0] }}">Deletar</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
